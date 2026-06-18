@@ -4,7 +4,8 @@ Small Python project for reading OBD2 data over CAN. It currently polls vehicle 
 
 ## Repository Layout
 
-- `scripts/obd2_data_reader.py`: CLI entry point that starts the reader loop.
+- `src/obd2_reader/reader.py`: main implementation and CLI entry point.
+- `scripts/obd2_data_reader.py`: thin wrapper for running the CLI directly.
 - `package.xml`: ROS 2 package metadata for `ament_python` workflows.
 - `requirements.txt`: Python dependency list.
 
@@ -24,13 +25,19 @@ If you are using ROS 2 tooling, make sure the package dependencies declared in `
 
 ## Usage
 
-Edit `scripts/obd2_data_reader.py` if you need to change the CAN channel or bitrate, then run:
+Edit `src/obd2_reader/reader.py` if you need to change the CAN channel or bitrate, then run:
 
 ```bash
 python3 scripts/obd2_data_reader.py
 ```
 
 The script prints decoded speed, RPM, and diagnostic messages to standard output.
+
+You can also import the package in your own code:
+
+```python
+from obd2_reader import Obd2DataReader
+```
 
 ## Notes
 
